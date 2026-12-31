@@ -33,6 +33,8 @@ contentScript.js         # Injected into each tab
 popup.{html,js,css}      # UI
 icons/                   # CC0/CC‑BY art (48 & 96 png)
 LICENSE                  # ISC
+.yamllint-estate.yml     # Shared yamllint base, copied verbatim
+.yamllint.yml            # Extends the base; repository overrides
 README.md, Makefile      # Dev docs & tasks
 AGENTS.md                # <- you are here
 ```
