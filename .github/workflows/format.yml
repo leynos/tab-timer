@@ -26,6 +26,12 @@ jobs:
         with:
           version: "0.6.1"
       - run: make check-fmt
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+      - name: Install the YAML lint tools
+        uses: leynos/shared-actions/.github/actions/install-yaml-lint@56b5ee0bdce16f04c9dab3a401be5a5fdedacd11
+      # CI has no web-ext, so only the YAML and workflow linters run here.
+      - run: make lint WEB_EXT=true
       - name: Lint Markdown
         # The upstream action rather than an installation of our own: its
         # release carries the linter's whole dependency graph, so nothing is

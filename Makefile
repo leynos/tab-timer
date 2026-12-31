@@ -8,7 +8,7 @@ SRC_FILES := manifest.json \
             background.js contentScript.js popup.html popup.js style.css \
             $(shell find icons -type f)
 
-.PHONY: all help build run lint clean fmt check-fmt markdownlint
+.PHONY: all help build run lint clean fmt check-fmt markdownlint yamllint actionlint
 
 MDLINT ?= $(shell command -v markdownlint-cli2 2>/dev/null || printf '%s' "$$HOME/.bun/bin/markdownlint-cli2")
 # `make fmt` and `make check-fmt` call mdtablefix directly. `--git` selects the
@@ -19,6 +19,8 @@ MDLINT ?= $(shell command -v markdownlint-cli2 2>/dev/null || printf '%s' "$$HOM
 MDTABLEFIX ?= mdtablefix
 MDTABLEFIX_SELECT = --git --include-untracked
 MDTABLEFIX_RULES = --wrap --renumber --breaks --ellipsis --fences
+
+WEB_EXT ?= web-ext
 
 all: help
 
@@ -31,6 +33,17 @@ check-fmt:
 
 markdownlint:
 	$(MDLINT) '**/*.md'
+
+YAMLLINT ?= yamllint
+ACTIONLINT ?= actionlint
+
+# yamllint reads `.yamllint.yml`, which extends `.yamllint-estate.yml`, and
+# resolves that path against the working directory, so it runs from the root.
+yamllint: ## Lint every tracked YAML file strictly
+	git ls-files -z '*.yml' '*.yaml' | xargs -0 -r $(YAMLLINT) --strict --
+
+actionlint: ## Lint the GitHub Actions workflows, including their shell scripts
+	$(ACTIONLINT)
 
 help:
 	@echo "Targets:"
@@ -54,8 +67,8 @@ build: $(XPI)
 run:
 	@web-ext run --source-dir .
 
-lint:
-	@web-ext lint --source-dir .
+lint: yamllint actionlint
+	@$(WEB_EXT) lint --source-dir .
 
 clean:
 	@rm -rf $(DIST_DIR)
