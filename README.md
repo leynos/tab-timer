@@ -86,9 +86,13 @@ ______________________________________________________________________
 | Command      | What it does                                              |
 | ------------ | --------------------------------------------------------- |
 | `make run`   | Launches Firefox with the extension loaded (dev profile). |
-| `make lint`  | Runs `web-ext lint` on the working tree.                  |
+| `make lint`  | Lints the YAML, the workflows and the extension.          |
 | `make build` | Creates a signed‑off XPI in `dist/`.                      |
 | `make clean` | Removes the `dist/` directory.                            |
+
+`make lint` needs yamllint 1.38.0, actionlint 1.7.12 and shellcheck 0.11.0 as
+well as `web-ext`. CI installs the first three through the shared
+`install-yaml-lint` action and skips `web-ext lint`.
 
 ______________________________________________________________________
 
